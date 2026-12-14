@@ -88,12 +88,6 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_4.addLayout(self.horizontalLayout_5)
 
-        self.SliderLowFreq = QSlider(self.groupAdjust)
-        self.SliderLowFreq.setObjectName(u"SliderLowFreq")
-        self.SliderLowFreq.setOrientation(Qt.Orientation.Horizontal)
-
-        self.verticalLayout_4.addWidget(self.SliderLowFreq)
-
         self.horizontalLayout_6 = QHBoxLayout()
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
         self.lblHighFreq = QLabel(self.groupAdjust)
@@ -112,12 +106,6 @@ class Ui_MainWindow(object):
 
 
         self.verticalLayout_4.addLayout(self.horizontalLayout_6)
-
-        self.SliderHighFreq = QSlider(self.groupAdjust)
-        self.SliderHighFreq.setObjectName(u"SliderHighFreq")
-        self.SliderHighFreq.setOrientation(Qt.Orientation.Horizontal)
-
-        self.verticalLayout_4.addWidget(self.SliderHighFreq)
 
         self.lblOrder = QLabel(self.groupAdjust)
         self.lblOrder.setObjectName(u"lblOrder")
@@ -141,6 +129,39 @@ class Ui_MainWindow(object):
 
 
         self.verticalLayout_2.addWidget(self.groupInput)
+
+        self.groupContrast = QGroupBox(self.controlPanel)
+        self.groupContrast.setObjectName(u"groupContrast")
+        self.verticalLayoutContrast = QVBoxLayout(self.groupContrast)
+        self.verticalLayoutContrast.setObjectName(u"verticalLayoutContrast")
+        self.horizontalLayoutContrast = QHBoxLayout()
+        self.horizontalLayoutContrast.setObjectName(u"horizontalLayoutContrast")
+        self.lblContrastTitle = QLabel(self.groupContrast)
+        self.lblContrastTitle.setObjectName(u"lblContrastTitle")
+
+        self.horizontalLayoutContrast.addWidget(self.lblContrastTitle)
+
+        self.lblContrastValue = QLabel(self.groupContrast)
+        self.lblContrastValue.setObjectName(u"lblContrastValue")
+
+        self.horizontalLayoutContrast.addWidget(self.lblContrastValue)
+
+
+        self.verticalLayoutContrast.addLayout(self.horizontalLayoutContrast)
+
+        self.sliderContrast = QSlider(self.groupContrast)
+        self.sliderContrast.setObjectName(u"sliderContrast")
+        self.sliderContrast.setMinimum(900)
+        self.sliderContrast.setMaximum(999)
+        self.sliderContrast.setSingleStep(1)
+        self.sliderContrast.setPageStep(10)
+        self.sliderContrast.setValue(990)
+        self.sliderContrast.setOrientation(Qt.Orientation.Horizontal)
+
+        self.verticalLayoutContrast.addWidget(self.sliderContrast)
+
+
+        self.verticalLayout_2.addWidget(self.groupContrast)
 
 
         self.horizontalLayout_2.addWidget(self.controlPanel)
@@ -181,6 +202,16 @@ class Ui_MainWindow(object):
 
 
         self.horizontalLayout.addWidget(self.filteredSeismicWidget)
+
+        self.amplitudeColorbarHost = QWidget(self.groupSeismic)
+        self.amplitudeColorbarHost.setObjectName(u"amplitudeColorbarHost")
+        self.amplitudeColorbarHost.setMinimumSize(QSize(78, 0))
+        self.amplitudeColorbarHost.setMaximumSize(QSize(110, 16777215))
+        self.amplitudeColorbarLayout = QVBoxLayout(self.amplitudeColorbarHost)
+        self.amplitudeColorbarLayout.setObjectName(u"amplitudeColorbarLayout")
+        self.amplitudeColorbarLayout.setContentsMargins(0, 0, 0, 0)
+
+        self.horizontalLayout.addWidget(self.amplitudeColorbarHost)
 
 
         self.verticalLayout_6.addLayout(self.horizontalLayout)
@@ -254,6 +285,9 @@ class Ui_MainWindow(object):
         self.lblHighFreqValue.setText(QCoreApplication.translate("MainWindow", u"1000 \u0413\u0446", None))
         self.lblOrder.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0440\u044f\u0434\u043e\u043a \u0444\u0438\u043b\u044c\u0442\u0440\u0430", None))
         self.btnApplyFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0444\u0438\u043b\u044c\u0442\u0440", None))
+        self.groupContrast.setTitle(QCoreApplication.translate("MainWindow", u"\u041a\u043e\u043d\u0442\u0440\u0430\u0441\u0442\u043d\u043e\u0441\u0442\u044c \u043e\u0442\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", None))
+        self.lblContrastTitle.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u043e\u0446\u0435\u043d\u0442\u0438\u043b\u044c", None))
+        self.lblContrastValue.setText(QCoreApplication.translate("MainWindow", u"99.0 %", None))
         self.groupSeismic.setTitle(QCoreApplication.translate("MainWindow", u"\u0421\u0435\u0439\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u0430\u0437\u0440\u0435\u0437", None))
         self.labelBeforFilter.setText(QCoreApplication.translate("MainWindow", u"\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0440\u0430\u0437\u0440\u0435\u0437", None))
         self.labelAfterFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0441\u043b\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u0446\u0438\u0438", None))
