@@ -17,6 +17,8 @@ class FrequencyRangeSlider(QWidget):
         self._low = 10
         self._high = 40
         self._active_handle = None
+        self._mode = "bandpass"
+        self._enabled_handles = {"low", "high"}
         self._drag_start_x = None
         self._drag_start_low = None
         self._drag_start_high = None
@@ -44,6 +46,29 @@ class FrequencyRangeSlider(QWidget):
     def values(self):
         return self._low, self._high
 
+    def setMode(self, mode):
+        """Включает только те границы, которые используются выбранным фильтром.
+
+        highpass: активна нижняя граница, верхняя фиксируется на максимуме.
+        lowpass: активна верхняя граница, нижняя фиксируется на минимуме.
+        bandpass: обе границы активны.
+        """
+        mode = str(mode).lower()
+        if mode not in {"highpass", "lowpass", "bandpass"}:
+            mode = "bandpass"
+        self._mode = mode
+        if mode == "highpass":
+            self._enabled_handles = {"low"}
+            self.setValues(self._low, self._maximum)
+        elif mode == "lowpass":
+            self._enabled_handles = {"high"}
+            self.setValues(self._minimum, self._high)
+        else:
+            self._enabled_handles = {"low", "high"}
+            # При возврате к полосовому режиму сохраняем текущие границы,
+            # если они образуют корректный диапазон.
+        self.update()
+
     def _track(self):
         return 10.0, max(11.0, self.width() - 10.0)
 
@@ -67,9 +92,10 @@ class FrequencyRangeSlider(QWidget):
         painter.drawLine(QPointF(left, y), QPointF(right, y))
         painter.setPen(QPen(QColor(40, 125, 190), 5, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
         painter.drawLine(QPointF(x_low, y), QPointF(x_high, y))
-        for x in (x_low, x_high):
-            painter.setPen(QPen(QColor(25, 90, 145), 1))
-            painter.setBrush(QColor(245, 248, 250))
+        for handle, x in (("low", x_low), ("high", x_high)):
+            enabled = handle in self._enabled_handles
+            painter.setPen(QPen(QColor(25, 90, 145) if enabled else QColor(145, 145, 145), 1))
+            painter.setBrush(QColor(245, 248, 250) if enabled else QColor(205, 205, 205))
             painter.drawEllipse(QPointF(x, y), 7, 7)
         painter.end()
 
@@ -84,18 +110,27 @@ class FrequencyRangeSlider(QWidget):
 
         # Сначала выбираем маркеры, если пользователь нажал рядом с ними.
         if min(low_distance, high_distance) <= 11:
-            self._active_handle = "low" if low_distance <= high_distance else "high"
-            self._move_handle(x)
-        # Нажатие на выделенный отрезок включает перетаскивание всего диапазона.
-        elif low_x < x < high_x:
+            nearest = "low" if low_distance <= high_distance else "high"
+            other = "high" if nearest == "low" else "low"
+            self._active_handle = nearest if nearest in self._enabled_handles else other
+            if self._active_handle in self._enabled_handles:
+                self._move_handle(x)
+            else:
+                self._active_handle = None
+        # Перемещение всего диапазона доступно только в полосовом режиме.
+        elif self._mode == "bandpass" and low_x < x < high_x:
             self._active_handle = "range"
             self._drag_start_x = x
             self._drag_start_low = self._low
             self._drag_start_high = self._high
         else:
-            # Нажатие на свободную часть дорожки передвигает ближайшую границу.
-            self._active_handle = "low" if low_distance <= high_distance else "high"
-            self._move_handle(x)
+            # На свободной части дорожки выбираем ближайшую активную границу.
+            candidates = [(low_distance, "low"), (high_distance, "high")]
+            candidates = [(distance, handle) for distance, handle in candidates
+                          if handle in self._enabled_handles]
+            if candidates:
+                self._active_handle = min(candidates)[1]
+                self._move_handle(x)
 
     def mouseMoveEvent(self, event):
         if self._active_handle and event.buttons() & Qt.MouseButton.LeftButton:
@@ -106,7 +141,7 @@ class FrequencyRangeSlider(QWidget):
                 low = self._drag_start_low + delta
                 low = max(self._minimum, min(low, self._maximum - width))
                 self.setValues(low, low + width)
-            else:
+            elif self._active_handle in self._enabled_handles:
                 self._move_handle(x)
 
     def mouseReleaseEvent(self, event):

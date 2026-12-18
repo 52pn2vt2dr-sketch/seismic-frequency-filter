@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1100</width>
-    <height>750</height>
+    <width>1320</width>
+    <height>900</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>900</width>
-    <height>600</height>
+    <width>1050</width>
+    <height>720</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -59,7 +59,7 @@
              </widget>
             </item>
             <item>
-             <spacer name="verticalSpacer">
+             <spacer name="verticalSpacer_3">
               <property name="orientation">
                <enum>Qt::Orientation::Vertical</enum>
               </property>
@@ -188,56 +188,20 @@
                  </property>
                 </widget>
                </item>
+               <item>
+                <spacer name="verticalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
               </layout>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupContrast">
-           <property name="title">
-            <string>Контрастность отображения</string>
-           </property>
-           <layout class="QVBoxLayout" name="verticalLayoutContrast">
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayoutContrast">
-              <item>
-               <widget class="QLabel" name="lblContrastTitle">
-                <property name="text">
-                 <string>Процентиль</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblContrastValue">
-                <property name="text">
-                 <string>99.0 %</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <widget class="QSlider" name="sliderContrast">
-              <property name="minimum">
-               <number>900</number>
-              </property>
-              <property name="maximum">
-               <number>999</number>
-              </property>
-              <property name="singleStep">
-               <number>1</number>
-              </property>
-              <property name="pageStep">
-               <number>10</number>
-              </property>
-              <property name="value">
-               <number>990</number>
-              </property>
-              <property name="orientation">
-               <enum>Qt::Orientation::Horizontal</enum>
-              </property>
              </widget>
             </item>
            </layout>
@@ -258,7 +222,7 @@
          <item>
           <widget class="QGroupBox" name="groupSeismic">
            <property name="title">
-            <string>Сейсмический разрез</string>
+            <string/>
            </property>
            <layout class="QHBoxLayout" name="horizontalLayout_4">
             <item>
@@ -267,11 +231,17 @@
                <layout class="QHBoxLayout" name="horizontalLayout">
                 <item>
                  <widget class="QWidget" name="originalSeismicWidget" native="true">
+                  <property name="minimumSize">
+                   <size>
+                    <width>260</width>
+                    <height>0</height>
+                   </size>
+                  </property>
                   <layout class="QVBoxLayout" name="verticalLayout_9">
                    <item>
                     <widget class="QLabel" name="labelBeforFilter">
                      <property name="text">
-                      <string>Исходный разрез</string>
+                      <string>Исходный разрез со шторкой сравнения</string>
                      </property>
                     </widget>
                    </item>
@@ -280,7 +250,13 @@
                 </item>
                 <item>
                  <widget class="QWidget" name="filteredSeismicWidget" native="true">
-                  <layout class="QVBoxLayout" name="verticalLayout_7">
+                  <property name="minimumSize">
+                   <size>
+                    <width>260</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                  <layout class="QVBoxLayout" name="filteredSeismicLayout">
                    <item>
                     <widget class="QLabel" name="labelAfterFilter">
                      <property name="text">
@@ -288,36 +264,6 @@
                      </property>
                     </widget>
                    </item>
-                  </layout>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QWidget" name="amplitudeColorbarHost" native="true">
-                  <property name="minimumSize">
-                   <size>
-                    <width>78</width>
-                    <height>0</height>
-                   </size>
-                  </property>
-                  <property name="maximumSize">
-                   <size>
-                    <width>110</width>
-                    <height>16777215</height>
-                   </size>
-                  </property>
-                  <layout class="QVBoxLayout" name="amplitudeColorbarLayout">
-                   <property name="leftMargin">
-                    <number>0</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>0</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>0</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>0</number>
-                   </property>
                   </layout>
                  </widget>
                 </item>
@@ -345,9 +291,9 @@
          <item>
           <widget class="QGroupBox" name="groupFrequencyResponse">
            <property name="title">
-            <string>Амплитудно-частотная характеристика фильтра</string>
+            <string/>
            </property>
-           <layout class="QVBoxLayout" name="verticalLayout_8">
+           <layout class="QHBoxLayout" name="verticalLayout_8">
             <item>
              <widget class="QWidget" name="frequencyResponseWidget" native="true">
               <layout class="QVBoxLayout" name="verticalLayout">
@@ -355,6 +301,37 @@
                 <widget class="QLabel" name="lblFrequencyTitle">
                  <property name="text">
                   <string>Амплитудно-частотная характеристика</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="histogramHost" native="true">
+              <property name="minimumSize">
+               <size>
+                <width>280</width>
+                <height>0</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="histogramHostLayout">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="label">
+                 <property name="text">
+                  <string>Амплитудный интервал</string>
                  </property>
                 </widget>
                </item>
@@ -376,13 +353,13 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1100</width>
+     <width>1320</width>
      <height>33</height>
     </rect>
    </property>
   </widget>
-  <widget class="QStatusBar" name="statusbar" />
+  <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources />
- <connections />
+ <resources/>
+ <connections/>
 </ui>

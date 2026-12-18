@@ -17,15 +17,15 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QGroupBox, QHBoxLayout,
     QLabel, QMainWindow, QMenuBar, QPushButton,
-    QSizePolicy, QSlider, QSpacerItem, QSpinBox,
-    QStatusBar, QVBoxLayout, QWidget)
+    QSizePolicy, QSpacerItem, QSpinBox, QStatusBar,
+    QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1100, 750)
-        MainWindow.setMinimumSize(QSize(900, 600))
+        MainWindow.resize(1320, 900)
+        MainWindow.setMinimumSize(QSize(1050, 720))
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.horizontalLayout_3 = QHBoxLayout(self.centralwidget)
@@ -52,9 +52,9 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addWidget(self.lblFileName)
 
-        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.verticalSpacer_3 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
-        self.verticalLayout_3.addItem(self.verticalSpacer)
+        self.verticalLayout_3.addItem(self.verticalSpacer_3)
 
         self.groupAdjust = QGroupBox(self.groupInput)
         self.groupAdjust.setObjectName(u"groupAdjust")
@@ -124,44 +124,15 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_4.addWidget(self.btnApplyFilter)
 
+        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+
+        self.verticalLayout_4.addItem(self.verticalSpacer)
+
 
         self.verticalLayout_3.addWidget(self.groupAdjust)
 
 
         self.verticalLayout_2.addWidget(self.groupInput)
-
-        self.groupContrast = QGroupBox(self.controlPanel)
-        self.groupContrast.setObjectName(u"groupContrast")
-        self.verticalLayoutContrast = QVBoxLayout(self.groupContrast)
-        self.verticalLayoutContrast.setObjectName(u"verticalLayoutContrast")
-        self.horizontalLayoutContrast = QHBoxLayout()
-        self.horizontalLayoutContrast.setObjectName(u"horizontalLayoutContrast")
-        self.lblContrastTitle = QLabel(self.groupContrast)
-        self.lblContrastTitle.setObjectName(u"lblContrastTitle")
-
-        self.horizontalLayoutContrast.addWidget(self.lblContrastTitle)
-
-        self.lblContrastValue = QLabel(self.groupContrast)
-        self.lblContrastValue.setObjectName(u"lblContrastValue")
-
-        self.horizontalLayoutContrast.addWidget(self.lblContrastValue)
-
-
-        self.verticalLayoutContrast.addLayout(self.horizontalLayoutContrast)
-
-        self.sliderContrast = QSlider(self.groupContrast)
-        self.sliderContrast.setObjectName(u"sliderContrast")
-        self.sliderContrast.setMinimum(900)
-        self.sliderContrast.setMaximum(999)
-        self.sliderContrast.setSingleStep(1)
-        self.sliderContrast.setPageStep(10)
-        self.sliderContrast.setValue(990)
-        self.sliderContrast.setOrientation(Qt.Orientation.Horizontal)
-
-        self.verticalLayoutContrast.addWidget(self.sliderContrast)
-
-
-        self.verticalLayout_2.addWidget(self.groupContrast)
 
 
         self.horizontalLayout_2.addWidget(self.controlPanel)
@@ -181,6 +152,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.originalSeismicWidget = QWidget(self.groupSeismic)
         self.originalSeismicWidget.setObjectName(u"originalSeismicWidget")
+        self.originalSeismicWidget.setMinimumSize(QSize(260, 0))
         self.verticalLayout_9 = QVBoxLayout(self.originalSeismicWidget)
         self.verticalLayout_9.setObjectName(u"verticalLayout_9")
         self.labelBeforFilter = QLabel(self.originalSeismicWidget)
@@ -193,25 +165,16 @@ class Ui_MainWindow(object):
 
         self.filteredSeismicWidget = QWidget(self.groupSeismic)
         self.filteredSeismicWidget.setObjectName(u"filteredSeismicWidget")
-        self.verticalLayout_7 = QVBoxLayout(self.filteredSeismicWidget)
-        self.verticalLayout_7.setObjectName(u"verticalLayout_7")
+        self.filteredSeismicWidget.setMinimumSize(QSize(260, 0))
+        self.filteredSeismicLayout = QVBoxLayout(self.filteredSeismicWidget)
+        self.filteredSeismicLayout.setObjectName(u"filteredSeismicLayout")
         self.labelAfterFilter = QLabel(self.filteredSeismicWidget)
         self.labelAfterFilter.setObjectName(u"labelAfterFilter")
 
-        self.verticalLayout_7.addWidget(self.labelAfterFilter)
+        self.filteredSeismicLayout.addWidget(self.labelAfterFilter)
 
 
         self.horizontalLayout.addWidget(self.filteredSeismicWidget)
-
-        self.amplitudeColorbarHost = QWidget(self.groupSeismic)
-        self.amplitudeColorbarHost.setObjectName(u"amplitudeColorbarHost")
-        self.amplitudeColorbarHost.setMinimumSize(QSize(78, 0))
-        self.amplitudeColorbarHost.setMaximumSize(QSize(110, 16777215))
-        self.amplitudeColorbarLayout = QVBoxLayout(self.amplitudeColorbarHost)
-        self.amplitudeColorbarLayout.setObjectName(u"amplitudeColorbarLayout")
-        self.amplitudeColorbarLayout.setContentsMargins(0, 0, 0, 0)
-
-        self.horizontalLayout.addWidget(self.amplitudeColorbarHost)
 
 
         self.verticalLayout_6.addLayout(self.horizontalLayout)
@@ -231,7 +194,7 @@ class Ui_MainWindow(object):
 
         self.groupFrequencyResponse = QGroupBox(self.visualizationPanel)
         self.groupFrequencyResponse.setObjectName(u"groupFrequencyResponse")
-        self.verticalLayout_8 = QVBoxLayout(self.groupFrequencyResponse)
+        self.verticalLayout_8 = QHBoxLayout(self.groupFrequencyResponse)
         self.verticalLayout_8.setObjectName(u"verticalLayout_8")
         self.frequencyResponseWidget = QWidget(self.groupFrequencyResponse)
         self.frequencyResponseWidget.setObjectName(u"frequencyResponseWidget")
@@ -245,6 +208,20 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_8.addWidget(self.frequencyResponseWidget)
 
+        self.histogramHost = QWidget(self.groupFrequencyResponse)
+        self.histogramHost.setObjectName(u"histogramHost")
+        self.histogramHost.setMinimumSize(QSize(280, 0))
+        self.histogramHostLayout = QVBoxLayout(self.histogramHost)
+        self.histogramHostLayout.setObjectName(u"histogramHostLayout")
+        self.histogramHostLayout.setContentsMargins(0, 0, 0, 0)
+        self.label = QLabel(self.histogramHost)
+        self.label.setObjectName(u"label")
+
+        self.histogramHostLayout.addWidget(self.label)
+
+
+        self.verticalLayout_8.addWidget(self.histogramHost)
+
 
         self.verticalLayout_5.addWidget(self.groupFrequencyResponse)
 
@@ -257,7 +234,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 1100, 33))
+        self.menubar.setGeometry(QRect(0, 0, 1320, 33))
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QStatusBar(MainWindow)
         self.statusbar.setObjectName(u"statusbar")
@@ -285,16 +262,14 @@ class Ui_MainWindow(object):
         self.lblHighFreqValue.setText(QCoreApplication.translate("MainWindow", u"1000 \u0413\u0446", None))
         self.lblOrder.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0440\u044f\u0434\u043e\u043a \u0444\u0438\u043b\u044c\u0442\u0440\u0430", None))
         self.btnApplyFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0444\u0438\u043b\u044c\u0442\u0440", None))
-        self.groupContrast.setTitle(QCoreApplication.translate("MainWindow", u"\u041a\u043e\u043d\u0442\u0440\u0430\u0441\u0442\u043d\u043e\u0441\u0442\u044c \u043e\u0442\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", None))
-        self.lblContrastTitle.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u043e\u0446\u0435\u043d\u0442\u0438\u043b\u044c", None))
-        self.lblContrastValue.setText(QCoreApplication.translate("MainWindow", u"99.0 %", None))
-        self.groupSeismic.setTitle(QCoreApplication.translate("MainWindow", u"\u0421\u0435\u0439\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u0430\u0437\u0440\u0435\u0437", None))
-        self.labelBeforFilter.setText(QCoreApplication.translate("MainWindow", u"\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0440\u0430\u0437\u0440\u0435\u0437", None))
+        self.groupSeismic.setTitle("")
+        self.labelBeforFilter.setText(QCoreApplication.translate("MainWindow", u"\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0440\u0430\u0437\u0440\u0435\u0437 \u0441\u043e \u0448\u0442\u043e\u0440\u043a\u043e\u0439 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f", None))
         self.labelAfterFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0441\u043b\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u0446\u0438\u0438", None))
         self.cmbColorMap.setItemText(0, QCoreApplication.translate("MainWindow", u"Seismic", None))
         self.cmbColorMap.setItemText(1, QCoreApplication.translate("MainWindow", u"Gray", None))
 
-        self.groupFrequencyResponse.setTitle(QCoreApplication.translate("MainWindow", u"\u0410\u043c\u043f\u043b\u0438\u0442\u0443\u0434\u043d\u043e-\u0447\u0430\u0441\u0442\u043e\u0442\u043d\u0430\u044f \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0444\u0438\u043b\u044c\u0442\u0440\u0430", None))
+        self.groupFrequencyResponse.setTitle("")
         self.lblFrequencyTitle.setText(QCoreApplication.translate("MainWindow", u"\u0410\u043c\u043f\u043b\u0438\u0442\u0443\u0434\u043d\u043e-\u0447\u0430\u0441\u0442\u043e\u0442\u043d\u0430\u044f \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0430", None))
+        self.label.setText(QCoreApplication.translate("MainWindow", u"\u0410\u043c\u043f\u043b\u0438\u0442\u0443\u0434\u043d\u044b\u0439 \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b", None))
     # retranslateUi
 
