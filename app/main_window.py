@@ -19,9 +19,11 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QGroupBox, QHBoxLayout,
     QLabel, QMainWindow, QMenuBar, QPushButton,
     QSizePolicy, QSpacerItem, QSpinBox, QStatusBar,
     QVBoxLayout, QWidget)
+from UI.frequency_range_slider import FrequencyRangeSlider
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
+        """Создаёт виджеты главного окна и размещает их согласно структуре, сгенерированной из Qt Designer."""
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
         MainWindow.resize(1320, 900)
@@ -52,6 +54,14 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addWidget(self.lblFileName)
 
+        self.btnSaveSegy = QPushButton(self.groupInput)
+        self.btnSaveSegy.setObjectName(u"btnSaveSegy")
+        self.verticalLayout_3.addWidget(self.btnSaveSegy)
+
+        self.btnCloseSegy = QPushButton(self.groupInput)
+        self.btnCloseSegy.setObjectName(u"btnCloseSegy")
+        self.verticalLayout_3.addWidget(self.btnCloseSegy)
+
         self.verticalSpacer_3 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.verticalLayout_3.addItem(self.verticalSpacer_3)
@@ -65,7 +75,7 @@ class Ui_MainWindow(object):
         self.cmbFilterType.addItem("")
         self.cmbFilterType.addItem("")
         self.cmbFilterType.setObjectName(u"cmbFilterType")
-        self.cmbFilterType.setEditable(True)
+        self.cmbFilterType.setEditable(False)
 
         self.verticalLayout_4.addWidget(self.cmbFilterType)
 
@@ -80,10 +90,13 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_5.addItem(self.horizontalSpacer_2)
 
-        self.lblLowFreqValue = QLabel(self.groupAdjust)
-        self.lblLowFreqValue.setObjectName(u"lblLowFreqValue")
+        self.sbLowFrequency = QSpinBox(self.groupAdjust)
+        self.sbLowFrequency.setObjectName(u"sbLowFrequency")
+        self.sbLowFrequency.setRange(1, 100)
+        self.sbLowFrequency.setSuffix(u" Гц")
+        self.sbLowFrequency.setKeyboardTracking(False)
 
-        self.horizontalLayout_5.addWidget(self.lblLowFreqValue)
+        self.horizontalLayout_5.addWidget(self.sbLowFrequency)
 
 
         self.verticalLayout_4.addLayout(self.horizontalLayout_5)
@@ -99,13 +112,20 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_6.addItem(self.horizontalSpacer)
 
-        self.lblHighFreqValue = QLabel(self.groupAdjust)
-        self.lblHighFreqValue.setObjectName(u"lblHighFreqValue")
+        self.sbHighFrequency = QSpinBox(self.groupAdjust)
+        self.sbHighFrequency.setObjectName(u"sbHighFrequency")
+        self.sbHighFrequency.setRange(2, 100)
+        self.sbHighFrequency.setSuffix(u" Гц")
+        self.sbHighFrequency.setKeyboardTracking(False)
 
-        self.horizontalLayout_6.addWidget(self.lblHighFreqValue)
+        self.horizontalLayout_6.addWidget(self.sbHighFrequency)
 
 
         self.verticalLayout_4.addLayout(self.horizontalLayout_6)
+
+        self.frequencyRangeSlider = FrequencyRangeSlider(self.groupAdjust)
+        self.frequencyRangeSlider.setObjectName(u"frequencyRangeSlider")
+        self.verticalLayout_4.addWidget(self.frequencyRangeSlider)
 
         self.lblOrder = QLabel(self.groupAdjust)
         self.lblOrder.setObjectName(u"lblOrder")
@@ -123,6 +143,10 @@ class Ui_MainWindow(object):
         self.btnApplyFilter.setObjectName(u"btnApplyFilter")
 
         self.verticalLayout_4.addWidget(self.btnApplyFilter)
+
+        self.btnResetFilterSettings = QPushButton(self.groupAdjust)
+        self.btnResetFilterSettings.setObjectName(u"btnResetFilterSettings")
+        self.verticalLayout_4.insertWidget(self.verticalLayout_4.count() - 1, self.btnResetFilterSettings)
 
         self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -196,12 +220,17 @@ class Ui_MainWindow(object):
         self.groupFrequencyResponse.setObjectName(u"groupFrequencyResponse")
         self.verticalLayout_8 = QHBoxLayout(self.groupFrequencyResponse)
         self.verticalLayout_8.setObjectName(u"verticalLayout_8")
+        self.verticalLayout_8.setSpacing(6)
         self.frequencyResponseWidget = QWidget(self.groupFrequencyResponse)
         self.frequencyResponseWidget.setObjectName(u"frequencyResponseWidget")
         self.verticalLayout = QVBoxLayout(self.frequencyResponseWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
+        self.verticalLayout.setSpacing(6)
+        self.verticalLayout.setContentsMargins(12, 3, 12, 14)
         self.lblFrequencyTitle = QLabel(self.frequencyResponseWidget)
         self.lblFrequencyTitle.setObjectName(u"lblFrequencyTitle")
+        self.lblFrequencyTitle.setMinimumSize(QSize(0, 24))
+        self.lblFrequencyTitle.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
 
         self.verticalLayout.addWidget(self.lblFrequencyTitle)
 
@@ -213,12 +242,25 @@ class Ui_MainWindow(object):
         self.histogramHost.setMinimumSize(QSize(280, 0))
         self.histogramHostLayout = QVBoxLayout(self.histogramHost)
         self.histogramHostLayout.setObjectName(u"histogramHostLayout")
-        self.histogramHostLayout.setContentsMargins(0, 0, 0, 0)
+        self.histogramHostLayout.setSpacing(6)
+        self.histogramHostLayout.setContentsMargins(12, 3, 12, 14)
+        self.histogramHeaderLayout = QHBoxLayout()
+        self.histogramHeaderLayout.setObjectName(u"histogramHeaderLayout")
+        self.histogramHeaderLayout.setContentsMargins(0, 0, 0, 0)
         self.label = QLabel(self.histogramHost)
         self.label.setObjectName(u"label")
 
-        self.histogramHostLayout.addWidget(self.label)
+        self.histogramHeaderLayout.addWidget(self.label)
 
+        self.histogramHeaderSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        self.histogramHeaderLayout.addItem(self.histogramHeaderSpacer)
+
+        self.btnResetAmplitudeRange = QPushButton(self.histogramHost)
+        self.btnResetAmplitudeRange.setObjectName(u"btnResetAmplitudeRange")
+        self.btnResetAmplitudeRange.setMinimumSize(QSize(0, 24))
+        self.histogramHeaderLayout.addWidget(self.btnResetAmplitudeRange)
+
+        self.histogramHostLayout.addLayout(self.histogramHeaderLayout)
 
         self.verticalLayout_8.addWidget(self.histogramHost)
 
@@ -246,10 +288,13 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
+        """Назначает текстовые подписи и подсказки элементам интерфейса с помощью механизма перевода Qt."""
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Seismic Frequency Filter", None))
         self.groupInput.setTitle(QCoreApplication.translate("MainWindow", u"\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435", None))
         self.btnLoadSegy.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0442\u043a\u0440\u044b\u0442\u044c SEG-Y", None))
         self.lblFileName.setText(QCoreApplication.translate("MainWindow", u"\u0424\u0430\u0439\u043b \u043d\u0435 \u0432\u044b\u0431\u0440\u0430\u043d", None))
+        self.btnSaveSegy.setText(QCoreApplication.translate("MainWindow", u"Сохранить обработанный SEG-Y", None))
+        self.btnCloseSegy.setText(QCoreApplication.translate("MainWindow", u"Закрыть файл", None))
         self.groupAdjust.setTitle(QCoreApplication.translate("MainWindow", u"\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u0446\u0438\u0438", None))
         self.cmbFilterType.setItemText(0, QCoreApplication.translate("MainWindow", u"High-Pass (\u0412\u044b\u0441\u043e\u043a\u043e\u0447\u0430\u0441\u0442\u043e\u0442\u043d\u044b\u0439)", None))
         self.cmbFilterType.setItemText(1, QCoreApplication.translate("MainWindow", u"Low-Pass (\u041d\u0438\u0437\u043a\u043e\u0447\u0430\u0441\u0442\u043e\u0442\u043d\u044b\u0439)", None))
@@ -257,11 +302,13 @@ class Ui_MainWindow(object):
 
         self.cmbFilterType.setCurrentText(QCoreApplication.translate("MainWindow", u"High-Pass (\u0412\u044b\u0441\u043e\u043a\u043e\u0447\u0430\u0441\u0442\u043e\u0442\u043d\u044b\u0439)", None))
         self.lblLowFreq.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0438\u0436\u043d\u044f\u044f \u0447\u0430\u0441\u0442\u043e\u0442\u0430 (\u0413\u0446)", None))
-        self.lblLowFreqValue.setText(QCoreApplication.translate("MainWindow", u"0 \u0413\u0446", None))
         self.lblHighFreq.setText(QCoreApplication.translate("MainWindow", u"\u0412\u0435\u0440\u0445\u043d\u044f\u044f \u0447\u0430\u0441\u0442\u043e\u0442\u0430 (\u0413\u0446)", None))
-        self.lblHighFreqValue.setText(QCoreApplication.translate("MainWindow", u"1000 \u0413\u0446", None))
         self.lblOrder.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0440\u044f\u0434\u043e\u043a \u0444\u0438\u043b\u044c\u0442\u0440\u0430", None))
         self.btnApplyFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0444\u0438\u043b\u044c\u0442\u0440", None))
+        self.btnResetFilterSettings.setText(QCoreApplication.translate("MainWindow", u"Сбросить настройки", None))
+        self.btnResetFilterSettings.setToolTip(QCoreApplication.translate("MainWindow", u"Вернуть частоты и порядок фильтра к программным значениям по умолчанию", None))
+        self.btnResetAmplitudeRange.setText(QCoreApplication.translate("MainWindow", u"↺", None))
+        self.btnResetAmplitudeRange.setToolTip(QCoreApplication.translate("MainWindow", u"Вернуть исходный диапазон отображения амплитуд", None))
         self.groupSeismic.setTitle("")
         self.labelBeforFilter.setText(QCoreApplication.translate("MainWindow", u"\u0418\u0441\u0445\u043e\u0434\u043d\u044b\u0439 \u0440\u0430\u0437\u0440\u0435\u0437 \u0441\u043e \u0448\u0442\u043e\u0440\u043a\u043e\u0439 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f", None))
         self.labelAfterFilter.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0441\u043b\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u0446\u0438\u0438", None))

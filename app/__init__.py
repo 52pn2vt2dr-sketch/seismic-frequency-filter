@@ -1,4 +1,4 @@
-"""Графическое приложение Seismic Frequency Filter.
+"""Графическое приложение Seismic Frequency Filter."""
 
 __version__ = "0.1.0"
 

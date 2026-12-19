@@ -5,7 +5,7 @@ from scipy.signal import butter, sosfiltfilt, sosfreqz
 
 
 def design_filter(filter_type, low_cutoff, high_cutoff, order, sampling_rate):
-    """Создаёт фильтр Баттерворта в формате SOS."""
+    """Проектирует фильтр Баттерворта выбранного типа и возвращает секции второго порядка (SOS)."""
     if not np.isfinite(sampling_rate) or sampling_rate <= 0:
         raise ValueError("Частота дискретизации должна быть положительной.")
     if not isinstance(order, int) or not 1 <= order <= 10:
@@ -39,7 +39,7 @@ def design_filter(filter_type, low_cutoff, high_cutoff, order, sampling_rate):
 
 
 def apply_frequency_filter(data, filter_type, low_cutoff, high_cutoff, order, sampling_rate):
-    """Фильтрует каждую трассу вдоль времени; входная форма: samples × traces."""
+    """Применяет фильтр прямым и обратным проходом вдоль временной оси каждой трассы."""
     array = np.asarray(data, dtype=np.float64)
     if array.ndim != 2:
         raise ValueError("Ожидается двумерный массив: отсчёты × трассы.")
@@ -57,7 +57,7 @@ def apply_frequency_filter(data, filter_type, low_cutoff, high_cutoff, order, sa
 
 
 def calculate_frequency_response(filter_type, low_cutoff, high_cutoff, order, sampling_rate, points=2048):
-    """Возвращает частоты и модуль амплитудно-частотной характеристики."""
+    """Вычисляет частотную сетку и модуль АЧХ фильтра через scipy.signal.sosfreqz."""
     sos = design_filter(filter_type, low_cutoff, high_cutoff, order, sampling_rate)
     frequencies, response = sosfreqz(sos, worN=points, fs=sampling_rate)
     return frequencies, np.abs(response)

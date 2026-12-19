@@ -11,6 +11,7 @@ class FrequencyRangeSlider(QWidget):
     valuesChanged = Signal(int, int)
 
     def __init__(self, parent=None):
+        """Инициализирует объект и его состояние, затем настраивает базовый класс или рабочие параметры."""
         super().__init__(parent)
         self._minimum = 1
         self._maximum = 100
@@ -27,6 +28,7 @@ class FrequencyRangeSlider(QWidget):
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
     def setRange(self, minimum, maximum):
+        """Устанавливает минимальную и максимальную частоты и ограничивает текущие значения новым диапазоном."""
         minimum, maximum = int(minimum), int(maximum)
         if maximum <= minimum:
             maximum = minimum + 1
@@ -35,6 +37,7 @@ class FrequencyRangeSlider(QWidget):
         self.update()
 
     def setValues(self, low, high):
+        """Ограничивает нижнюю и верхнюю частоты допустимыми пределами и отправляет сигнал при изменении."""
         low = max(self._minimum, min(int(low), self._maximum - 1))
         high = max(low + 1, min(int(high), self._maximum))
         changed = (low, high) != (self._low, self._high)
@@ -44,15 +47,11 @@ class FrequencyRangeSlider(QWidget):
             self.valuesChanged.emit(self._low, self._high)
 
     def values(self):
+        """Возвращает текущую пару нижней и верхней частот ползунка."""
         return self._low, self._high
 
     def setMode(self, mode):
-        """Включает только те границы, которые используются выбранным фильтром.
-
-        highpass: активна нижняя граница, верхняя фиксируется на максимуме.
-        lowpass: активна верхняя граница, нижняя фиксируется на минимуме.
-        bandpass: обе границы активны.
-        """
+        """Выбирает активные маркеры ползунка и фиксирует неиспользуемую границу на краю диапазона."""
         mode = str(mode).lower()
         if mode not in {"highpass", "lowpass", "bandpass"}:
             mode = "bandpass"
@@ -70,19 +69,23 @@ class FrequencyRangeSlider(QWidget):
         self.update()
 
     def _track(self):
+        """Возвращает координаты левого и правого концов дорожки с отступами от краёв виджета."""
         return 10.0, max(11.0, self.width() - 10.0)
 
     def _x_for_value(self, value):
+        """Преобразует частоту в горизонтальную координату пропорционально ширине дорожки."""
         left, right = self._track()
         fraction = (value - self._minimum) / (self._maximum - self._minimum)
         return left + fraction * (right - left)
 
     def _value_for_x(self, x):
+        """Преобразует координату мыши в ближайшее целочисленное значение частоты с ограничением диапазона."""
         left, right = self._track()
         fraction = max(0.0, min(1.0, (x - left) / (right - left)))
         return round(self._minimum + fraction * (self._maximum - self._minimum))
 
     def paintEvent(self, event):
+        """Рисует дорожку, выбранный интервал и два маркера с учётом активного режима фильтра."""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         left, right = self._track()
@@ -100,6 +103,7 @@ class FrequencyRangeSlider(QWidget):
         painter.end()
 
     def mousePressEvent(self, event):
+        """Определяет выбранный маркер или весь диапазон по позиции нажатия левой кнопки мыши."""
         if event.button() != Qt.MouseButton.LeftButton:
             return
         x = event.position().x()
@@ -133,6 +137,7 @@ class FrequencyRangeSlider(QWidget):
                 self._move_handle(x)
 
     def mouseMoveEvent(self, event):
+        """Перемещает активную границу или весь интервал, удерживая значения внутри допустимого диапазона."""
         if self._active_handle and event.buttons() & Qt.MouseButton.LeftButton:
             x = event.position().x()
             if self._active_handle == "range":
@@ -145,12 +150,14 @@ class FrequencyRangeSlider(QWidget):
                 self._move_handle(x)
 
     def mouseReleaseEvent(self, event):
+        """Завершает перетаскивание и очищает сведения об активном маркере и начальной позиции."""
         self._active_handle = None
         self._drag_start_x = None
         self._drag_start_low = None
         self._drag_start_high = None
 
     def _move_handle(self, x):
+        """Перемещает выбранную границу и не позволяет ей пересечь противоположную границу интервала."""
         value = self._value_for_x(x)
         if self._active_handle == "low":
             self.setValues(min(value, self._high - 1), self._high)

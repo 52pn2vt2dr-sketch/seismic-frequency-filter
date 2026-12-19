@@ -6,13 +6,14 @@ from PySide6.QtCore import QObject, QRunnable, Signal
 
 class RenderSignals(QObject):
     finished = Signal(int, object, object)
-    error = Signal(str)
+    error = Signal(int, str)
 
 
 class ImageRenderWorker(QRunnable):
     """Преобразует две матрицы в RGBA вне GUI-потока."""
 
     def __init__(self, generation, original, filtered, levels, lut):
+        """Инициализирует объект и его состояние, затем настраивает базовый класс или рабочие параметры."""
         super().__init__()
         self.generation = int(generation)
         self.original = original
@@ -23,6 +24,7 @@ class ImageRenderWorker(QRunnable):
 
     @staticmethod
     def _map_to_rgba(data, low, high, lut):
+        """Нормализует амплитуды в диапазон индексов палитры и формирует непрерывный RGBA-массив."""
         if not np.isfinite(low) or not np.isfinite(high) or high <= low:
             raise ValueError("Некорректный диапазон амплитуд для отображения.")
         values = np.asarray(data, dtype=np.float32)
@@ -34,9 +36,10 @@ class ImageRenderWorker(QRunnable):
         return np.ascontiguousarray(rgba, dtype=np.uint8)
 
     def run(self):
+        """Выполняет назначенную операцию в рабочем потоке и отправляет сигнал с результатом либо ошибкой."""
         try:
             original_rgba = self._map_to_rgba(self.original, self.low, self.high, self.lut)
             filtered_rgba = self._map_to_rgba(self.filtered, self.low, self.high, self.lut)
             self.signals.finished.emit(self.generation, original_rgba, filtered_rgba)
         except Exception as exc:
-            self.signals.error.emit(str(exc))
+            self.signals.error.emit(self.generation, str(exc))

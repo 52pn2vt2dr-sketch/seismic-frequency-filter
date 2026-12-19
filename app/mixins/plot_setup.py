@@ -1,25 +1,16 @@
 """Создание графиков и связывание элементов формы."""
 
 import pyqtgraph as pg
-from PySide6.QtWidgets import QPushButton, QSizePolicy, QWidget, QVBoxLayout
+from PySide6.QtWidgets import QSizePolicy
 
-from UI.frequency_range_slider import FrequencyRangeSlider
 from UI.wipe_image_item import WipeImageItem
 
 
 class PlotSetupMixin:
-        def _create_save_button(self):
-            """Добавляет отдельную кнопку сохранения под именем исходного файла."""
-            self.save_button = QPushButton("Сохранить обработанный SEG-Y", self.ui.groupInput)
-            self.save_button.setObjectName("btnSaveSegy")
-            self.save_button.setEnabled(False)
-            label_index = self.ui.verticalLayout_3.indexOf(self.ui.lblFileName)
-            self.ui.verticalLayout_3.insertWidget(label_index + 1, self.save_button)
-            self.save_button.clicked.connect(self.save_filtered_segy)
-
         def _create_plots(self):
             # Слева: исходный разрез со шторкой (отфильтрованная часть поверх исходника).
             # Справа: полный обработанный разрез без наложения.
+            """Создаёт графики разрезов, АЧХ и гистограммы, настраивая их оси и вспомогательные элементы."""
             self.original_plot = pg.PlotWidget(background=None)
             self._configure_seismic_plot(self.original_plot)
             self.original_image = pg.ImageItem(axisOrder="row-major")
@@ -65,40 +56,50 @@ class PlotSetupMixin:
             # АЧХ и гистограмма находятся в одном блоке; гистограмма управляет
             # нижней и верхней границами отображаемой амплитуды непосредственно.
             self.frequency_plot = pg.PlotWidget(background=None)
-            self.frequency_plot.setLabel("left", "Амплитуда")
+            self.frequency_plot.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+            self.frequency_plot.setMinimumSize(0, 0)
+            self.frequency_plot.setLabel("left", "Коэффициент передачи |H(f)|")
             self.frequency_plot.setLabel("bottom", "Частота", units="Гц")
             self.frequency_plot.showGrid(x=True, y=True, alpha=0.2)
             self.frequency_plot.setYRange(0, 1.1)
-            self.ui.frequencyResponseWidget.layout().addWidget(self.frequency_plot)
+            self.ui.frequencyResponseWidget.layout().addWidget(self.frequency_plot, 1)
 
             self.histogram_plot = pg.PlotWidget(background=None)
-            self.histogram_plot.setMinimumWidth(260)
-            self.histogram_plot.setMinimumHeight(145)
-            self.histogram_plot.setLabel("bottom", "Амплитуда")
-            self.histogram_plot.setLabel("left", "Количество")
+            self.histogram_plot.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+            self.histogram_plot.setMinimumSize(0, 0)
+            self.histogram_plot.setLabel("bottom", "Амплитуда отсчётов", units="a.u.")
+            self.histogram_plot.setLabel("left", "Количество отсчётов", units="шт.")
             self.histogram_plot.showGrid(x=True, y=True, alpha=0.18)
             self.histogram_plot.getViewBox().setMouseEnabled(x=False, y=False)
             self.histogram_plot.getViewBox().setMenuEnabled(False)
             self.histogram_bars = None
-            line_pen = pg.mkPen((35, 110, 190), width=2)
-            hover_pen = pg.mkPen((0, 170, 210), width=3)
-            self.histogram_low_line = pg.InfiniteLine(
-                angle=90, movable=True, pen=line_pen, hoverPen=hover_pen,
-                label="Нижняя: {value:.4g}", labelOpts={"position": 0.92, "color": (35, 110, 190)}
+            self.histogram_region = pg.LinearRegionItem(
+                values=(-1.0, 1.0),
+                orientation="vertical",
+                brush=pg.mkBrush(35, 110, 190, 35),
+                pen=pg.mkPen((35, 110, 190), width=2),
+                movable=True,
+                bounds=(-1.0, 1.0),
+                swapMode="block",
             )
-            self.histogram_high_line = pg.InfiniteLine(
-                angle=90, movable=True, pen=line_pen, hoverPen=hover_pen,
-                label="Верхняя: {value:.4g}", labelOpts={"position": 0.82, "color": (35, 110, 190)}
-            )
-            self.histogram_low_line.sigPositionChanged.connect(self._on_histogram_boundary_moved)
-            self.histogram_high_line.sigPositionChanged.connect(self._on_histogram_boundary_moved)
-            self.histogram_low_line.sigPositionChangeFinished.connect(self._flush_pending_levels)
-            self.histogram_high_line.sigPositionChangeFinished.connect(self._flush_pending_levels)
-            self.histogram_plot.addItem(self.histogram_low_line)
-            self.histogram_plot.addItem(self.histogram_high_line)
-            self.ui.histogramHost.layout().addWidget(self.histogram_plot)
+            self.histogram_region.setZValue(20)
+            self.histogram_region.sigRegionChanged.connect(self._on_histogram_region_changed)
+            self.histogram_region.sigRegionChangeFinished.connect(self._flush_pending_levels)
+            self.histogram_plot.addItem(self.histogram_region)
+
+            self.histogram_reset_button = self.ui.btnResetAmplitudeRange
+            self.histogram_reset_button.clicked.connect(self.reset_histogram_range)
+
+            # Высота заголовка АЧХ совпадает с фактической высотой кнопки в строке гистограммы,
+            # поэтому оба PlotWidget начинаются на одном горизонтальном уровне.
+            self.ui.lblFrequencyTitle.setFixedHeight(self.histogram_reset_button.sizeHint().height())
+
+            # Заголовок и кнопка сброса уже размещены в верхней строке из Qt Designer;
+            # программно добавляем только сам график под этой строкой.
+            self.ui.histogramHostLayout.addWidget(self.histogram_plot, 1)
 
         def _configure_seismic_plot(self, plot):
+            """Настраивает подписи, сетку и направление временной оси сейсмического разреза."""
             plot.setLabel("bottom", "Номер трассы")
             # Координаты по вертикали хранятся в секундах. PyQtGraph сам
             # подбирает корректный SI-префикс (с, мс, мкс) для подписей оси.
@@ -106,36 +107,34 @@ class PlotSetupMixin:
             plot.showGrid(x=True, y=True, alpha=0.2)
             plot.getViewBox().invertY(True)
 
-        def _create_frequency_range_slider(self):
-            """Заменяет два отдельных частотных ползунка одним двухпозиционным."""
-            # Виджет создаётся программно в папке UI и вставляется в существующий
-            # layout Qt Designer. Никакого frequencyRangeContainer в .ui не требуется.
-            self.frequency_range_host = QWidget(self.ui.groupAdjust)
-            self.frequency_range_host.setObjectName("frequencyRangeHost")
-            host_layout = QVBoxLayout(self.frequency_range_host)
-            host_layout.setContentsMargins(0, 0, 0, 0)
-            self.frequency_range_slider = FrequencyRangeSlider(self.frequency_range_host)
-            host_layout.addWidget(self.frequency_range_slider)
+        def _connect_controls(self):
+            """Связывает виджеты из main_window.ui с обработчиками загрузки, фильтрации, сохранения и отображения."""
+            self.save_button = self.ui.btnSaveSegy
+            self.close_file_button = self.ui.btnCloseSegy
+            self.reset_filter_button = self.ui.btnResetFilterSettings
+            self.frequency_range_slider = self.ui.frequencyRangeSlider
+            self.low_frequency_spin = self.ui.sbLowFrequency
+            self.high_frequency_spin = self.ui.sbHighFrequency
 
-            # Вставляем ползунок перед подписью порядка фильтра, сохраняя
-            # остальные элементы исходной формы без изменений.
-            order_index = self.ui.verticalLayout_4.indexOf(self.ui.lblOrder)
-            if order_index < 0:
-                self.ui.verticalLayout_4.addWidget(self.frequency_range_host)
-            else:
-                self.ui.verticalLayout_4.insertWidget(order_index, self.frequency_range_host)
-
+            self.save_button.setEnabled(False)
+            self.close_file_button.setEnabled(False)
             self.frequency_range_slider.setRange(1, 100)
             self.frequency_range_slider.setValues(10, 40)
-            self.frequency_range_slider.valuesChanged.connect(self.update_frequency_range)
-
-        def _connect_controls(self):
-            self.ui.btnLoadSegy.clicked.connect(self.load_segy_file)
-            self.ui.cmbColorMap.currentTextChanged.connect(self.update_colormap)
-            self.ui.cmbColorMap.setCurrentText("Seismic")
-
+            self.low_frequency_spin.setValue(10)
+            self.high_frequency_spin.setValue(40)
             self.ui.sbFilterOrder.setRange(1, 10)
             self.ui.sbFilterOrder.setValue(4)
+
+            self.ui.btnLoadSegy.clicked.connect(self.load_segy_file)
+            self.save_button.clicked.connect(self.save_filtered_segy)
+            self.close_file_button.clicked.connect(self.close_segy_file)
+            self.reset_filter_button.clicked.connect(self.reset_filter_settings)
+            self.frequency_range_slider.valuesChanged.connect(self.update_frequency_range)
+            self.low_frequency_spin.valueChanged.connect(self._on_frequency_spin_changed)
+            self.high_frequency_spin.valueChanged.connect(self._on_frequency_spin_changed)
+            self.ui.cmbColorMap.currentTextChanged.connect(self.update_colormap)
+            self.ui.cmbColorMap.setCurrentText("Seismic")
+            self.ui.cmbFilterType.setEditable(False)
             self.ui.sbFilterOrder.valueChanged.connect(self.update_filter_controls)
             self.ui.cmbFilterType.currentTextChanged.connect(self.update_filter_controls)
             self.ui.btnApplyFilter.clicked.connect(self.apply_filter)

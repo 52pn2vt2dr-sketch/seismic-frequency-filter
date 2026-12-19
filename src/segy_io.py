@@ -5,7 +5,7 @@ import segyio
 
 
 def read_segy(file_path):
-    """Читает SEG-Y и возвращает (samples × traces, dt_seconds, metadata)."""
+    """Читает трассы SEG-Y через segyio и возвращает матрицу отсчёты × трассы, интервал и метаданные."""
     path = Path(file_path)
     with segyio.open(str(path), "r", ignore_geometry=True) as segy_file:
         traces = np.asarray(segy_file.trace.raw[:], dtype=np.float32)
@@ -25,7 +25,7 @@ def read_segy(file_path):
 
 
 def write_segy(source_path, output_path, data):
-    """Записывает samples × traces, сохраняя бинарный, текстовый и trace headers."""
+    """Записывает обработанные трассы во временный SEG-Y, копирует заголовки и проверяет файл перед заменой."""
     source, destination = Path(source_path), Path(output_path)
     values = np.asarray(data, dtype=np.float32)
     if not source.is_file():

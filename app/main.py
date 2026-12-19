@@ -8,6 +8,7 @@ from app.window import MainWindow
 
 
 def main():
+    """Запускает QApplication, создаёт главное окно и передаёт управление циклу событий Qt."""
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()

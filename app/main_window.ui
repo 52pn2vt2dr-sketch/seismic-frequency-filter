@@ -1,365 +1,493 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>1320</width>
-    <height>900</height>
-   </rect>
-  </property>
-  <property name="minimumSize">
-   <size>
-    <width>1050</width>
-    <height>720</height>
-   </size>
-  </property>
-  <property name="windowTitle">
-   <string>Seismic Frequency Filter</string>
-  </property>
-  <widget class="QWidget" name="centralwidget">
-   <layout class="QHBoxLayout" name="horizontalLayout_3">
-    <item>
-     <layout class="QHBoxLayout" name="horizontalLayout_2">
-      <item>
-       <widget class="QWidget" name="controlPanel" native="true">
-        <property name="minimumSize">
-         <size>
-          <width>280</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>380</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_2">
-         <item>
-          <widget class="QGroupBox" name="groupInput">
-           <property name="title">
-            <string>Исходные данные</string>
-           </property>
-           <layout class="QVBoxLayout" name="verticalLayout_3">
+  <class>MainWindow</class>
+  <widget class="QMainWindow" name="MainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1320</width>
+        <height>900</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>1050</width>
+        <height>720</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Seismic Frequency Filter</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QHBoxLayout" name="horizontalLayout_3">
+        <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_2">
             <item>
-             <widget class="QPushButton" name="btnLoadSegy">
-              <property name="text">
-               <string>Открыть SEG-Y</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="lblFileName">
-              <property name="text">
-               <string>Файл не выбран</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="verticalSpacer_3">
-              <property name="orientation">
-               <enum>Qt::Orientation::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>40</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-            <item>
-             <widget class="QGroupBox" name="groupAdjust">
-              <property name="title">
-               <string>Параметры фильтрации</string>
-              </property>
-              <layout class="QVBoxLayout" name="verticalLayout_4">
-               <item>
-                <widget class="QComboBox" name="cmbFilterType">
-                 <property name="editable">
-                  <bool>true</bool>
-                 </property>
-                 <property name="currentText">
-                  <string>High-Pass (Высокочастотный)</string>
-                 </property>
-                 <item>
-                  <property name="text">
-                   <string>High-Pass (Высокочастотный)</string>
-                  </property>
-                 </item>
-                 <item>
-                  <property name="text">
-                   <string>Low-Pass (Низкочастотный)</string>
-                  </property>
-                 </item>
-                 <item>
-                  <property name="text">
-                   <string>Band-Pass (Полосовой)</string>
-                  </property>
-                 </item>
-                </widget>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="horizontalLayout_5">
-                 <item>
-                  <widget class="QLabel" name="lblLowFreq">
-                   <property name="text">
-                    <string>Нижняя частота (Гц)</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="horizontalSpacer_2">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>40</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="lblLowFreqValue">
-                   <property name="text">
-                    <string>0 Гц</string>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="horizontalLayout_6">
-                 <item>
-                  <widget class="QLabel" name="lblHighFreq">
-                   <property name="text">
-                    <string>Верхняя частота (Гц)</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="horizontalSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>40</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="lblHighFreqValue">
-                   <property name="text">
-                    <string>1000 Гц</string>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QLabel" name="lblOrder">
-                 <property name="text">
-                  <string>Порядок фильтра</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QSpinBox" name="sbFilterOrder">
-                 <property name="minimum">
-                  <number>0</number>
-                 </property>
-                 <property name="maximum">
-                  <number>10</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QPushButton" name="btnApplyFilter">
-                 <property name="text">
-                  <string>Применить фильтр</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <spacer name="verticalSpacer">
-                 <property name="orientation">
-                  <enum>Qt::Orientation::Vertical</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
+              <widget class="QWidget" name="controlPanel" native="true">
+                <property name="minimumSize">
                   <size>
-                   <width>20</width>
-                   <height>40</height>
+                    <width>280</width>
+                    <height>0</height>
                   </size>
-                 </property>
-                </spacer>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <widget class="QWidget" name="visualizationPanel" native="true">
-        <property name="minimumSize">
-         <size>
-          <width>500</width>
-          <height>0</height>
-         </size>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_5">
-         <item>
-          <widget class="QGroupBox" name="groupSeismic">
-           <property name="title">
-            <string/>
-           </property>
-           <layout class="QHBoxLayout" name="horizontalLayout_4">
-            <item>
-             <layout class="QVBoxLayout" name="verticalLayout_6">
-              <item>
-               <layout class="QHBoxLayout" name="horizontalLayout">
-                <item>
-                 <widget class="QWidget" name="originalSeismicWidget" native="true">
-                  <property name="minimumSize">
-                   <size>
-                    <width>260</width>
-                    <height>0</height>
-                   </size>
-                  </property>
-                  <layout class="QVBoxLayout" name="verticalLayout_9">
-                   <item>
-                    <widget class="QLabel" name="labelBeforFilter">
-                     <property name="text">
-                      <string>Исходный разрез со шторкой сравнения</string>
-                     </property>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>380</width>
+                    <height>16777215</height>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_2">
+                  <item>
+                    <widget class="QGroupBox" name="groupInput">
+                      <property name="title">
+                        <string>Исходные данные</string>
+                      </property>
+                      <layout class="QVBoxLayout" name="verticalLayout_3">
+                        <item>
+                          <widget class="QPushButton" name="btnLoadSegy">
+                            <property name="text">
+                              <string>Открыть SEG-Y</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QLabel" name="lblFileName">
+                            <property name="text">
+                              <string>Файл не выбран</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="btnSaveSegy">
+                            <property name="text">
+                              <string>Сохранить обработанный SEG-Y</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QPushButton" name="btnCloseSegy">
+                            <property name="text">
+                              <string>Закрыть файл</string>
+                            </property>
+                          </widget>
+                        </item>
+                        <item>
+                          <spacer name="verticalSpacer_3">
+                            <property name="orientation">
+                              <enum>Qt::Orientation::Vertical</enum>
+                            </property>
+                            <property name="sizeHint" stdset="0">
+                              <size>
+                                <width>20</width>
+                                <height>40</height>
+                              </size>
+                            </property>
+                          </spacer>
+                        </item>
+                        <item>
+                          <widget class="QGroupBox" name="groupAdjust">
+                            <property name="title">
+                              <string>Параметры фильтрации</string>
+                            </property>
+                            <layout class="QVBoxLayout" name="verticalLayout_4">
+                              <item>
+                                <widget class="QComboBox" name="cmbFilterType">
+                                  <property name="editable">
+                                    <bool>true</bool>
+                                  </property>
+                                  <property name="currentText">
+                                    <string>High-Pass (Высокочастотный)</string>
+                                  </property>
+                                  <item>
+                                    <property name="text">
+                                      <string>High-Pass (Высокочастотный)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Low-Pass (Низкочастотный)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Band-Pass (Полосовой)</string>
+                                    </property>
+                                  </item>
+                                </widget>
+                              </item>
+                              <item>
+                                <layout class="QHBoxLayout" name="horizontalLayout_5">
+                                  <item>
+                                    <widget class="QLabel" name="lblLowFreq">
+                                      <property name="text">
+                                        <string>Нижняя частота (Гц)</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <spacer name="horizontalSpacer_2">
+                                      <property name="orientation">
+                                        <enum>Qt::Orientation::Horizontal</enum>
+                                      </property>
+                                      <property name="sizeHint" stdset="0">
+                                        <size>
+                                          <width>40</width>
+                                          <height>20</height>
+                                        </size>
+                                      </property>
+                                    </spacer>
+                                  </item>
+                                  <item>
+                                    <widget class="QSpinBox" name="sbLowFrequency">
+                                      <property name="minimum">
+                                        <number>1</number>
+                                      </property>
+                                      <property name="maximum">
+                                        <number>100</number>
+                                      </property>
+                                      <property name="suffix">
+                                        <string> Гц</string>
+                                      </property>
+                                      <property name="keyboardTracking">
+                                        <bool>false</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </item>
+                              <item>
+                                <layout class="QHBoxLayout" name="horizontalLayout_6">
+                                  <item>
+                                    <widget class="QLabel" name="lblHighFreq">
+                                      <property name="text">
+                                        <string>Верхняя частота (Гц)</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <spacer name="horizontalSpacer">
+                                      <property name="orientation">
+                                        <enum>Qt::Orientation::Horizontal</enum>
+                                      </property>
+                                      <property name="sizeHint" stdset="0">
+                                        <size>
+                                          <width>40</width>
+                                          <height>20</height>
+                                        </size>
+                                      </property>
+                                    </spacer>
+                                  </item>
+                                  <item>
+                                    <widget class="QSpinBox" name="sbHighFrequency">
+                                      <property name="minimum">
+                                        <number>2</number>
+                                      </property>
+                                      <property name="maximum">
+                                        <number>100</number>
+                                      </property>
+                                      <property name="suffix">
+                                        <string> Гц</string>
+                                      </property>
+                                      <property name="keyboardTracking">
+                                        <bool>false</bool>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </item>
+                              <item>
+                                <widget class="FrequencyRangeSlider" name="frequencyRangeSlider" />
+                              </item>
+                              <item>
+                                <widget class="QLabel" name="lblOrder">
+                                  <property name="text">
+                                    <string>Порядок фильтра</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QSpinBox" name="sbFilterOrder">
+                                  <property name="minimum">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="maximum">
+                                    <number>10</number>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QPushButton" name="btnResetFilterSettings">
+                                  <property name="text">
+                                    <string>Сбросить настройки</string>
+                                  </property>
+                                  <property name="toolTip">
+                                    <string>Вернуть частоты и порядок фильтра к программным значениям по умолчанию</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QPushButton" name="btnApplyFilter">
+                                  <property name="text">
+                                    <string>Применить фильтр</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <spacer name="verticalSpacer">
+                                  <property name="orientation">
+                                    <enum>Qt::Orientation::Vertical</enum>
+                                  </property>
+                                  <property name="sizeHint" stdset="0">
+                                    <size>
+                                      <width>20</width>
+                                      <height>40</height>
+                                    </size>
+                                  </property>
+                                </spacer>
+                              </item>
+                            </layout>
+                          </widget>
+                        </item>
+                      </layout>
                     </widget>
-                   </item>
-                  </layout>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QWidget" name="filteredSeismicWidget" native="true">
-                  <property name="minimumSize">
-                   <size>
-                    <width>260</width>
+                  </item>
+                </layout>
+              </widget>
+            </item>
+            <item>
+              <widget class="QWidget" name="visualizationPanel" native="true">
+                <property name="minimumSize">
+                  <size>
+                    <width>500</width>
                     <height>0</height>
-                   </size>
-                  </property>
-                  <layout class="QVBoxLayout" name="filteredSeismicLayout">
-                   <item>
-                    <widget class="QLabel" name="labelAfterFilter">
-                     <property name="text">
-                      <string>После фильтрации</string>
-                     </property>
+                  </size>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_5">
+                  <item>
+                    <widget class="QGroupBox" name="groupSeismic">
+                      <property name="title">
+                        <string />
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_4">
+                        <item>
+                          <layout class="QVBoxLayout" name="verticalLayout_6">
+                            <item>
+                              <layout class="QHBoxLayout" name="horizontalLayout">
+                                <item>
+                                  <widget class="QWidget" name="originalSeismicWidget" native="true">
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>260</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <layout class="QVBoxLayout" name="verticalLayout_9">
+                                      <item>
+                                        <widget class="QLabel" name="labelBeforFilter">
+                                          <property name="text">
+                                            <string>Исходный разрез со шторкой сравнения</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QWidget" name="filteredSeismicWidget" native="true">
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>260</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <layout class="QVBoxLayout" name="filteredSeismicLayout">
+                                      <item>
+                                        <widget class="QLabel" name="labelAfterFilter">
+                                          <property name="text">
+                                            <string>После фильтрации</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </item>
+                            <item>
+                              <widget class="QComboBox" name="cmbColorMap">
+                                <item>
+                                  <property name="text">
+                                    <string>Seismic</string>
+                                  </property>
+                                </item>
+                                <item>
+                                  <property name="text">
+                                    <string>Gray</string>
+                                  </property>
+                                </item>
+                              </widget>
+                            </item>
+                          </layout>
+                        </item>
+                      </layout>
                     </widget>
-                   </item>
-                  </layout>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-              <item>
-               <widget class="QComboBox" name="cmbColorMap">
-                <item>
-                 <property name="text">
-                  <string>Seismic</string>
-                 </property>
-                </item>
-                <item>
-                 <property name="text">
-                  <string>Gray</string>
-                 </property>
-                </item>
-               </widget>
-              </item>
-             </layout>
+                  </item>
+                  <item>
+                    <widget class="QGroupBox" name="groupFrequencyResponse">
+                      <property name="title">
+                        <string />
+                      </property>
+                      <layout class="QHBoxLayout" name="verticalLayout_8">
+                        <property name="spacing">
+                          <number>6</number>
+                        </property>
+                        <item>
+                          <widget class="QWidget" name="frequencyResponseWidget" native="true">
+                            <layout class="QVBoxLayout" name="verticalLayout">
+                              <property name="spacing">
+                                <number>6</number>
+                              </property>
+                              <item>
+                                <widget class="QLabel" name="lblFrequencyTitle">
+                                  <property name="text">
+                                    <string>Амплитудно-частотная характеристика</string>
+                                  </property>
+                                  <property name="minimumSize">
+                                    <size>
+                                      <width>0</width>
+                                      <height>24</height>
+                                    </size>
+                                  </property>
+                                  <property name="alignment">
+                                    <enum>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</enum>
+                                  </property>
+                                </widget>
+                              </item>
+                              <property name="leftMargin">
+                                <number>12</number>
+                              </property>
+                              <property name="topMargin">
+                                <number>3</number>
+                              </property>
+                              <property name="rightMargin">
+                                <number>12</number>
+                              </property>
+                              <property name="bottomMargin">
+                                <number>14</number>
+                              </property>
+                            </layout>
+                          </widget>
+                        </item>
+                        <item>
+                          <widget class="QWidget" name="histogramHost" native="true">
+                            <property name="minimumSize">
+                              <size>
+                                <width>280</width>
+                                <height>0</height>
+                              </size>
+                            </property>
+                            <layout class="QVBoxLayout" name="histogramHostLayout">
+                              <property name="spacing">
+                                <number>6</number>
+                              </property>
+                              <property name="leftMargin">
+                                <number>12</number>
+                              </property>
+                              <property name="topMargin">
+                                <number>3</number>
+                              </property>
+                              <property name="rightMargin">
+                                <number>12</number>
+                              </property>
+                              <property name="bottomMargin">
+                                <number>14</number>
+                              </property>
+                              <item>
+                                <layout class="QHBoxLayout" name="histogramHeaderLayout">
+                                  <item>
+                                    <widget class="QLabel" name="label">
+                                      <property name="text">
+                                        <string>Амплитудный интервал</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <spacer name="histogramHeaderSpacer">
+                                      <property name="orientation">
+                                        <enum>Qt::Horizontal</enum>
+                                      </property>
+                                      <property name="sizeHint" stdset="0">
+                                        <size>
+                                          <width>40</width>
+                                          <height>20</height>
+                                        </size>
+                                      </property>
+                                    </spacer>
+                                  </item>
+                                  <item>
+                                    <widget class="QPushButton" name="btnResetAmplitudeRange">
+                                      <property name="minimumSize">
+                                        <size>
+                                          <width>0</width>
+                                          <height>24</height>
+                                        </size>
+                                      </property>
+                                      <property name="text">
+                                        <string>↺</string>
+                                      </property>
+                                      <property name="toolTip">
+                                        <string>Вернуть исходный диапазон отображения амплитуд</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <property name="leftMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="topMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="rightMargin">
+                                    <number>0</number>
+                                  </property>
+                                  <property name="bottomMargin">
+                                    <number>0</number>
+                                  </property>
+                                </layout>
+                              </item>
+                            </layout>
+                          </widget>
+                        </item>
+                      </layout>
+                    </widget>
+                  </item>
+                </layout>
+              </widget>
             </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupFrequencyResponse">
-           <property name="title">
-            <string/>
-           </property>
-           <layout class="QHBoxLayout" name="verticalLayout_8">
-            <item>
-             <widget class="QWidget" name="frequencyResponseWidget" native="true">
-              <layout class="QVBoxLayout" name="verticalLayout">
-               <item>
-                <widget class="QLabel" name="lblFrequencyTitle">
-                 <property name="text">
-                  <string>Амплитудно-частотная характеристика</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QWidget" name="histogramHost" native="true">
-              <property name="minimumSize">
-               <size>
-                <width>280</width>
-                <height>0</height>
-               </size>
-              </property>
-              <layout class="QVBoxLayout" name="histogramHostLayout">
-               <property name="leftMargin">
-                <number>0</number>
-               </property>
-               <property name="topMargin">
-                <number>0</number>
-               </property>
-               <property name="rightMargin">
-                <number>0</number>
-               </property>
-               <property name="bottomMargin">
-                <number>0</number>
-               </property>
-               <item>
-                <widget class="QLabel" name="label">
-                 <property name="text">
-                  <string>Амплитудный интервал</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-     </layout>
-    </item>
-   </layout>
+          </layout>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QMenuBar" name="menubar">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1320</width>
+          <height>33</height>
+        </rect>
+      </property>
+    </widget>
+    <widget class="QStatusBar" name="statusbar" />
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1320</width>
-     <height>33</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QStatusBar" name="statusbar"/>
- </widget>
- <resources/>
- <connections/>
+  <resources />
+  <connections />
+  <customwidgets>
+    <customwidget>
+      <class>FrequencyRangeSlider</class>
+      <extends>QWidget</extends>
+      <header>UI.frequency_range_slider</header>
+      <container>0</container>
+    </customwidget>
+  </customwidgets>
 </ui>

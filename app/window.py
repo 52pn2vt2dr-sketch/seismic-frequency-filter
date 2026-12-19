@@ -16,6 +16,7 @@ class MainWindow(PlotSetupMixin, ImageDisplayMixin, FilterControlsMixin, FileAct
     """Основное окно фильтратора сейсмических данных."""
 
     def __init__(self):
+        """Инициализирует объект и его состояние, затем настраивает базовый класс или рабочие параметры."""
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
@@ -25,6 +26,8 @@ class MainWindow(PlotSetupMixin, ImageDisplayMixin, FilterControlsMixin, FileAct
         self.dt = None
         self.nyquist = None
         self.file_path = None
+        self._file_generation = 0
+        self._filter_defaults = {"low": 10, "high": 40, "order": 4}
         self.image_rect = None
         self.current_levels = (-1.0, 1.0)
         self.filter_worker = None
@@ -58,11 +61,8 @@ class MainWindow(PlotSetupMixin, ImageDisplayMixin, FilterControlsMixin, FileAct
         }
 
         self._create_plots()
-        self._create_save_button()
-        self._create_frequency_range_slider()
         self._connect_controls()
 
     def update_frequency_range(self, low, high):
-        self.ui.lblLowFreqValue.setText(f"{low} Гц")
-        self.ui.lblHighFreqValue.setText(f"{high} Гц")
+        """Принимает новые границы частот и обновляет связанные элементы управления и АЧХ."""
         self.update_filter_controls()
